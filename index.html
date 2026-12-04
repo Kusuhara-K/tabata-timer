@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#141a17">
+  <title>タバタタイマー</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/png" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <main>
+    <section id="settings-screen" class="settings-screen" aria-labelledby="settings-title">
+      <header class="settings-header">
+        <h1 id="settings-title" tabindex="-1">タバタタイマー</h1>
+        <button type="button" class="mute-button" data-mute aria-pressed="false">ミュート</button>
+      </header>
+
+      <form id="settings-form" novalidate>
+        <div class="settings-fields">
+          <div class="field-row">
+            <label for="workSeconds">運動時間 <span>秒</span></label>
+            <div class="stepper">
+              <button type="button" data-step="-1" aria-label="運動時間を減らす">−</button>
+              <input id="workSeconds" name="workSeconds" type="number" inputmode="numeric" required>
+              <button type="button" data-step="1" aria-label="運動時間を増やす">＋</button>
+            </div>
+          </div>
+          <div class="field-row">
+            <label for="restSeconds">通常休憩時間 <span>秒</span></label>
+            <div class="stepper">
+              <button type="button" data-step="-1" aria-label="通常休憩時間を減らす">−</button>
+              <input id="restSeconds" name="restSeconds" type="number" inputmode="numeric" required>
+              <button type="button" data-step="1" aria-label="通常休憩時間を増やす">＋</button>
+            </div>
+          </div>
+          <div class="field-row">
+            <label for="rounds">ラウンド数 <span>回</span></label>
+            <div class="stepper">
+              <button type="button" data-step="-1" aria-label="ラウンド数を減らす">−</button>
+              <input id="rounds" name="rounds" type="number" inputmode="numeric" required>
+              <button type="button" data-step="1" aria-label="ラウンド数を増やす">＋</button>
+            </div>
+          </div>
+          <div class="field-row">
+            <label for="sets">セット数 <span>セット</span></label>
+            <div class="stepper">
+              <button type="button" data-step="-1" aria-label="セット数を減らす">−</button>
+              <input id="sets" name="sets" type="number" inputmode="numeric" required>
+              <button type="button" data-step="1" aria-label="セット数を増やす">＋</button>
+            </div>
+          </div>
+          <div class="field-row" id="set-rest-row">
+            <label for="setRestSeconds">セット間休憩 <span>秒</span></label>
+            <div class="stepper">
+              <button type="button" data-step="-1" aria-label="セット間休憩を減らす">−</button>
+              <input id="setRestSeconds" name="setRestSeconds" type="number" inputmode="numeric" required>
+              <button type="button" data-step="1" aria-label="セット間休憩を増やす">＋</button>
+            </div>
+          </div>
+        </div>
+
+        <p id="input-error" class="input-error" role="status" hidden></p>
+        <div class="settings-total">
+          <label for="settings-duration">合計所要時間 <span>準備5秒込み</span></label>
+          <output id="settings-duration">—</output>
+        </div>
+        <button type="submit" id="start-button" class="primary-button" disabled>START</button>
+      </form>
+    </section>
+
+    <section id="timer-screen" class="timer-screen" aria-labelledby="phase-name" hidden>
+      <div class="timer-content">
+        <header class="timer-header">
+          <p id="timer-position" class="timer-position"></p>
+          <h2 id="phase-name" tabindex="-1" aria-live="polite">READY</h2>
+        </header>
+
+        <div class="timer-dial">
+          <span id="remaining-time" role="timer" aria-label="現在の残り時間">5</span>
+        </div>
+        <div class="interval-bar" aria-hidden="true"></div>
+
+        <div class="timer-details">
+          <div class="round-meter">
+            <div class="round-meter-label">
+              <label for="round-progress">ラウンド進捗</label>
+              <span id="round-count"></span>
+            </div>
+            <progress id="round-progress" value="0" max="8"></progress>
+          </div>
+          <dl class="timer-meta">
+            <div><dt>次の状態</dt><dd id="next-phase">—</dd></div>
+            <div><dt>全体の残り時間</dt><dd id="total-remaining">3:55</dd></div>
+          </dl>
+        </div>
+
+        <div id="timer-controls" class="timer-controls">
+          <button type="button" id="pause-button" class="primary-button">一時停止</button>
+          <button type="button" id="skip-button" disabled>スキップ</button>
+          <button type="button" id="end-button">途中終了</button>
+          <button type="button" data-mute aria-pressed="false">ミュート</button>
+        </div>
+        <button type="button" id="return-button" class="primary-button" hidden>設定画面へ戻る</button>
+      </div>
+    </section>
+  </main>
+  <dialog id="end-dialog" aria-labelledby="end-dialog-title">
+    <form method="dialog">
+      <h2 id="end-dialog-title">トレーニングを終了しますか？</h2>
+      <div class="dialog-actions">
+        <button value="cancel" autofocus>キャンセル</button>
+        <button value="end" class="primary-button">終了する</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
