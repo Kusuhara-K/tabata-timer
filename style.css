@@ -121,7 +121,19 @@ button.primary-button { background: var(--accent); border-color: var(--accent); 
 .timer-screen[data-phase="complete"] { --phase-bg: #2a3033; --accent: #e4edf1; }
 .timer-content { display: grid; gap: clamp(0.65rem, 2vh, 1.25rem); inline-size: min(100%, 36rem); margin-inline: auto; }
 .timer-header { text-align: center; }
-.timer-position { font-size: 0.9rem; font-weight: 750; font-variant-numeric: tabular-nums; }
+.timer-position {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.15rem 0.8rem;
+  font-size: 0.9rem;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+}
+
+.timer-position span { white-space: nowrap; }
+.timer-set-position { font-size: clamp(1.6rem, 6vw, 2.25rem); font-weight: 850; line-height: 1.15; }
 .timer-header h2 { color: var(--accent); font-size: clamp(2rem, 9vw, 3.75rem); line-height: 1.12; letter-spacing: 0.035em; }
 
 .timer-dial {
@@ -179,6 +191,8 @@ dialog h2 { font-size: 1.2rem; }
   .timer-content { width: min(100%, 69rem); gap: clamp(0.4rem, 2vh, 1.2rem); }
   .timer-screen { padding-block: calc(0.45rem + var(--safe-top)) calc(0.45rem + var(--safe-bottom)); }
   .timer-header { display: flex; flex-direction: row-reverse; justify-content: space-between; gap: 0.5rem; align-items: baseline; }
+  .timer-position { justify-content: end; }
+  .timer-set-position { font-size: clamp(1.5rem, min(5.5vw, 8vh), 2.25rem); }
   .timer-header h2 { font-size: clamp(1.6rem, min(7vw, 9vh), 4.5rem); }
   .timer-dial { width: 100%; aspect-ratio: auto; border: 0; background: none; }
   #remaining-time, #remaining-time[data-long] { font-size: clamp(3.4rem, min(27vw, 36vh), 19rem); }

@@ -1,5 +1,5 @@
 const CACHE_PREFIX = `tabata:${self.registration.scope}:`;
-const CACHE_NAME = `${CACHE_PREFIX}v1`;
+const CACHE_NAME = `${CACHE_PREFIX}v2`;
 const assetUrl = (path) => new URL(path, self.registration.scope).href;
 const home = assetUrl('./');
 const index = assetUrl('./index.html');

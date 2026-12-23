@@ -16,6 +16,8 @@ const settingsScreen = byId('settings-screen');
 const timerScreen = byId('timer-screen');
 const form = byId('settings-form');
 const phaseName = byId('phase-name');
+const setPosition = byId('timer-set-position');
+const roundPosition = byId('timer-round-position');
 const remainingTime = byId('remaining-time');
 const roundProgress = byId('round-progress');
 const pauseButton = byId('pause-button');
@@ -111,7 +113,8 @@ function renderTimer({ status, segment, remainingMs, next, totalRemainingMs }) {
   timerScreen.dataset.phase = phase;
   timerScreen.style.setProperty('--progress', `${100 * remainingMs / segment.durationMs}%`);
   setText(phaseName, PHASE_NAMES[phase]);
-  setText(byId('timer-position'), `SET ${segment.set} / ${sets}　ROUND ${segment.round} / ${rounds}`);
+  setText(setPosition, `SET ${segment.set} / ${sets}`);
+  setText(roundPosition, `ROUND ${segment.round} / ${rounds}`);
   setText(remainingTime, formatInterval(seconds));
   remainingTime.toggleAttribute('data-long', seconds >= 60);
   roundProgress.max = rounds;
